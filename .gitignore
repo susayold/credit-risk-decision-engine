@@ -3,3 +3,4 @@ Thumbs.db
 *.tmp
 __pycache__/
 .venv/
+/credit-risk-scorecard-portfolio-analytics/reports/sample_replay/
