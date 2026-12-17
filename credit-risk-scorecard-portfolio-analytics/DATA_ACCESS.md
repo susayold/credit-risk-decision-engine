@@ -44,6 +44,8 @@ python scripts/01_build_formula_first_engine.py
 python scripts/08_build_enriched_scorecard_challenger.py
 ```
 
+<a id="reviewer-quick-run"></a>
+
 ## Light Rebuild Mode / Reviewer Quick-Run
 
 A reviewer does **not** need to recreate Project 0 to inspect the portfolio logic.
