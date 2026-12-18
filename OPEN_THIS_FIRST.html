@@ -92,6 +92,8 @@
       }
       .hero-panel img { width: 100%; display: block; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); }
       .section { margin-top: 52px; }
+      #sample-replay { scroll-margin-top: 100px; }
+      .replay-commands { white-space: pre-wrap; overflow-wrap: anywhere; }
       .metric-grid {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -396,9 +398,23 @@
             <p><a href="credit-risk-scorecard-portfolio-analytics/README.md">README</a>, <a href="credit-risk-scorecard-portfolio-analytics/docs/model_card.md">Model Card</a>, <a href="credit-risk-scorecard-portfolio-analytics/reports/36_challenger_model_summary.md">Challenger Summary</a>, <a href="credit-risk-scorecard-portfolio-analytics/reports/38_formula_vs_woe_logistic_vs_raw_logistic_calibration.csv">Three-Model Calibration</a>, <a href="credit-risk-scorecard-portfolio-analytics/reports/39_tail_recalibration_plan.csv">Tail Recalibration Plan</a>, <a href="credit-risk-scorecard-portfolio-analytics/reports/40_recalibration_before_after_metrics.csv">Recalibration Metrics</a>, <a href="credit-risk-scorecard-portfolio-analytics/reports/40_final_clean_woe_logistic_coefficient_sign_review.csv">Final Sign Review</a>, <a href="credit-risk-scorecard-portfolio-analytics/reports/40_final_clean_scorecard_exclusion_log.csv">Clean Exclusion Log</a>, <a href="credit-risk-scorecard-portfolio-analytics/reports/40_final_model_recommendation.csv">Final Model Recommendation</a>, <a href="credit-risk-scorecard-portfolio-analytics/docs/risk_committee_memo.md">Risk Committee Memo</a>, and <a href="credit-risk-scorecard-portfolio-analytics/DATA_ACCESS.md">Data Access</a>.</p>
           </article>
           <article class="card">
-            <h3>GitHub-ready ZIP</h3>
-            <p><a href="credit-risk-scorecard-portfolio-analytics-v1.zip">credit-risk-scorecard-portfolio-analytics-v1.zip</a> contains the public package with portable forward-slash paths and without internal self-audit files.</p>
+            <h3>Archived V1 ZIP (legacy default-rate denominator)</h3>
+            <p><a href="credit-risk-scorecard-portfolio-analytics-v1.zip">Download the unchanged V1 archive</a> for historical reference. Its quick review reports 19.12% by including 4,127 monitor-only accounts in the denominator.</p>
+            <p>For a current review, use the <a href="#sample-replay">corrected sample replay instructions</a> from this repository checkout. The replay reports 19,121 observed defaults among 95,873 matured accounts (19.94%).</p>
           </article>
+        </div>
+      </section>
+      <section id="sample-replay" class="section" aria-labelledby="replay-heading">
+        <p class="eyebrow">Current repository checkout</p>
+        <h2 id="replay-heading">Run the current sample replay</h2>
+        <div class="card">
+          <p><strong>19.94%</strong> = 19,121 observed defaults divided by 95,873 accounts old enough to observe an outcome. The same 100,000-row sample includes 4,127 monitor-only accounts. The archived V1 calculation divides by all 100,000, giving 19.12%; those monitor-only accounts are not observed non-defaults.</p>
+          <p>Use a checkout of this repository, not the V1 ZIP. Start at the repository root and run:</p>
+          <pre class="replay-commands"><code>cd credit-risk-scorecard-portfolio-analytics
+python -m pip install -r requirements.txt
+python scripts/06_quick_review_from_sample.py</code></pre>
+          <p>The command writes the updated outputs to <code>reports/sample_replay/</code>. It does not train the scorecard or modify the archived files.</p>
+          <p><a href="credit-risk-scorecard-portfolio-analytics/DATA_ACCESS.md" download>Download the full data access guide (Markdown)</a> · <a href="#package">Return to the V1 archive and evidence</a></p>
         </div>
       </section>
       <footer>

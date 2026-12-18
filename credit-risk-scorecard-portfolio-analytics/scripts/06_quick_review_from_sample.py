@@ -8,7 +8,7 @@ import pandas as pd
 
 PROJECT = Path(__file__).resolve().parents[1]
 SAMPLE_PATH = PROJECT / "data" / "processed" / "formula_engine_account_sample.csv.gz"
-REPORT_DIR = PROJECT / "reports"
+REPORT_DIR = PROJECT / "reports" / "sample_replay"  # leave the frozen V1 outputs untouched
 
 
 REQUIRED_COLUMNS = [
@@ -32,15 +32,15 @@ REQUIRED_COLUMNS = [
 ]
 
 
-def pct(value: float) -> str:
-    return f"{value:.2%}"
+def pct(value: float | None) -> str:
+    return "N/A (no matured outcomes)" if value is None else f"{value:.2%}"
 
 
 def to_markdown_table(frame: pd.DataFrame) -> str:
     safe = frame.copy()
     for col in safe.columns:
         if pd.api.types.is_float_dtype(safe[col]):
-            safe[col] = safe[col].map(lambda value: f"{value:.6f}")
+            safe[col] = safe[col].map(lambda value: "N/A" if pd.isna(value) else f"{value:.6f}")
         else:
             safe[col] = safe[col].astype(str)
     headers = list(safe.columns)
@@ -57,15 +57,23 @@ def main() -> None:
     if not SAMPLE_PATH.exists():
         raise FileNotFoundError(f"Missing sample file: {SAMPLE_PATH}")
 
-    REPORT_DIR.mkdir(parents=True, exist_ok=True)
     sample = pd.read_csv(SAMPLE_PATH)
     missing = [col for col in REQUIRED_COLUMNS if col not in sample.columns]
     if missing:
         raise AssertionError(f"Sample missing required columns: {missing}")
 
     rows = len(sample)
-    matured_rows = int(sample["matured_flag"].sum())
-    default_rate = float(sample["bad_flag"].mean())
+    if not rows or not sample["matured_flag"].isin([0, 1]).all():
+        raise ValueError("Expected a nonempty sample with binary maturity flags")
+    mature = sample["matured_flag"].eq(1)
+    if not sample.loc[mature, "bad_flag"].isin([0, 1]).all():
+        raise ValueError("Matured accounts must have a binary observed outcome")
+    # Monitor-only rows may carry placeholder zeroes; they are not known goods.
+    sample["observed_bad"] = sample["bad_flag"].where(mature)
+    matured_rows = int(mature.sum())
+    observed_defaults = int(sample["observed_bad"].sum())
+    default_rate = observed_defaults / matured_rows if matured_rows else None
+    REPORT_DIR.mkdir(parents=True, exist_ok=True)
     total_ead = float(sample["ead_proxy"].sum())
     total_el = float(sample["expected_loss_formula"].sum())
     avg_pd = float(sample["pd_formula"].mean())
@@ -73,8 +81,10 @@ def main() -> None:
     by_grade = (
         sample.groupby(["risk_grade", "policy_action"], dropna=False)
         .agg(
-            accounts=("loan_id", "count"),
-            observed_default_rate=("bad_flag", "mean"),
+            accounts=("loan_id", "size"),
+            matured_accounts=("observed_bad", "count"),
+            observed_defaults=("observed_bad", "sum"),
+            observed_default_rate=("observed_bad", "mean"),
             avg_pd=("pd_formula", "mean"),
             ead_proxy=("ead_proxy", "sum"),
             expected_loss=("expected_loss_formula", "sum"),
@@ -88,8 +98,10 @@ def main() -> None:
     by_decile = (
         sample.groupby("risk_decile", dropna=False)
         .agg(
-            accounts=("loan_id", "count"),
-            observed_default_rate=("bad_flag", "mean"),
+            accounts=("loan_id", "size"),
+            matured_accounts=("observed_bad", "count"),
+            observed_defaults=("observed_bad", "sum"),
+            observed_default_rate=("observed_bad", "mean"),
             avg_pd=("pd_formula", "mean"),
             avg_score=("scorecard_points", "mean"),
             ead_proxy=("ead_proxy", "sum"),
@@ -105,6 +117,8 @@ def main() -> None:
         "sample_path": SAMPLE_PATH.relative_to(PROJECT).as_posix(),
         "sample_rows": rows,
         "matured_rows": matured_rows,
+        "monitor_only_rows": rows - matured_rows,
+        "observed_defaults": observed_defaults,
         "observed_default_rate": default_rate,
         "average_formula_pd": avg_pd,
         "ead_proxy": total_ead,
@@ -125,7 +139,9 @@ def main() -> None:
         "",
         f"- Sample rows: **{rows:,}**",
         f"- Matured rows in sample: **{matured_rows:,}**",
-        f"- Observed default rate: **{pct(default_rate)}**",
+        f"- Observed defaults among matured accounts: **{observed_defaults:,} / {matured_rows:,}**",
+        f"- Observed default rate (matured only): **{pct(default_rate)}**",
+        "- Count, average formula PD, exposure and expected loss refer to all sample rows.",
         f"- Average formula PD: **{pct(avg_pd)}**",
         f"- EAD proxy: **{total_ead:,.0f}**",
         f"- Expected loss: **{total_el:,.0f}**",

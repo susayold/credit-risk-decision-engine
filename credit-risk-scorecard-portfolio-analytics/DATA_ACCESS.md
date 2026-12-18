@@ -44,6 +44,8 @@ python scripts/01_build_formula_first_engine.py
 python scripts/08_build_enriched_scorecard_challenger.py
 ```
 
+<a id="reviewer-quick-run"></a>
+
 ## Light Rebuild Mode / Reviewer Quick-Run
 
 A reviewer does **not** need to recreate Project 0 to inspect the portfolio logic.
@@ -59,7 +61,8 @@ What this proves:
 
 - `scripts/06_quick_review_from_sample.py` reads `data/processed/formula_engine_account_sample.csv.gz`.
 - It checks sample rows, matured rows, default rate, average formula PD, EAD proxy, expected loss and risk-grade summaries.
-- It creates `reports/34_sample_quick_review.md`, `reports/34_sample_quick_review_summary.json`, `reports/34_sample_quick_review_by_grade.csv` and `reports/34_sample_quick_review_by_decile.csv`.
+- It creates the four `34_sample_quick_review*` files under `reports/sample_replay/`, separately from the archived V1 files directly under `reports/`.
+- The observed rate is 19,121 defaults among 95,873 matured sample accounts (19.94%). V1 divided by all 100,000 (19.12%), including 4,127 monitor-only rows. Overall, grade and decile outcomes now use only matured accounts; PD, EAD and expected loss still describe all rows. An all-monitor-only group has no observed rate.
 - `scripts/02_validate_project3_outputs.py` is portable and validates the included reports, docs, visuals, Excel workbook, repo index, website copy and enriched challenger benchmark.
 
 Important boundary:

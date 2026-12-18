@@ -338,6 +338,8 @@
     "Portability": "Khả năng tái lập trên môi trường khác",
     "Model judgment": "Đánh giá mô hình",
     "Validation metrics": "Chỉ số kiểm định",
+    "Replay the included sample": "Chạy lại trên bộ dữ liệu mẫu",
+    "Open the current instructions and the sample denominator.": "Mở hướng dẫn hiện tại và xem mẫu số dùng để tính tỷ lệ vỡ nợ.",
     "Keep, candidate and benchmark decisions": "Quyết định giữ lại, phương án ứng viên và mô hình chuẩn",
     "Model card": "Hồ sơ mô hình",
     "Population, performance and governance": "Quần thể, hiệu suất và quản trị",

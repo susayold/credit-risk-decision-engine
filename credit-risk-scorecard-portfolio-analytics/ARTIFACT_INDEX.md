@@ -50,10 +50,10 @@
 | `reports/30_project3_completion_summary.md` | Final project completion summary |
 | `reports/31_financial_modeling_kpi_summary.csv` | Finance-facing KPI summary |
 | `reports/31_financial_modeling_numbers_and_conclusions.md` | Full financial modeling numbers and management conclusions |
-| `reports/34_sample_quick_review.md` | Lightweight sample review for recruiters without Project 0 |
-| `reports/34_sample_quick_review_summary.json` | Machine-readable quick-review sample metrics |
-| `reports/34_sample_quick_review_by_grade.csv` | Sample risk-grade summary |
-| `reports/34_sample_quick_review_by_decile.csv` | Sample risk-decile summary |
+| `reports/34_sample_quick_review.md` | Frozen V1 report; see [corrected sample replay](DATA_ACCESS.md#reviewer-quick-run) for rates on matured accounts only |
+| `reports/34_sample_quick_review_summary.json` | Frozen V1 sample metrics; the legacy default rate includes monitor-only rows in its denominator |
+| `reports/34_sample_quick_review_by_grade.csv` | Frozen V1 risk-grade summary using the legacy outcome denominator |
+| `reports/34_sample_quick_review_by_decile.csv` | Frozen V1 risk-decile summary using the legacy outcome denominator |
 | `reports/35_enriched_feature_woe_detail.csv` | WOE detail for enriched scorecard variables |
 | `reports/35_enriched_feature_iv_summary.csv` | Enriched feature IV ranking and selected-feature flag |
 | `reports/35_enriched_formula_selected_features.csv` | Features selected into expanded WOE formula scorecard |
