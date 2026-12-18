@@ -6,6 +6,7 @@ window.PORTFOLIO_PROJECTS = {
     accent: "#0d6b67",
     category: "Credit Risk Modeling",
     title: "Credit Risk Decision Engine",
+    heroAction: { href: "OPEN_THIS_FIRST.html#sample-replay", label: "Replay the included sample", detail: "Open the current instructions and the sample denominator." },
     thesis: "A formula-first credit scorecard project that moves from matured target definition through WOE/IV, PD, scorecard points, out-of-time validation, cutoff economics and model governance.",
     tags: ["Credit scorecard", "WOE/IV", "PD", "Logistic regression", "AUC/KS", "Calibration", "Cutoff", "Model governance"],
     metrics: [
